@@ -1,0 +1,12 @@
+app: openvector
+
+# renovate: datasource=github-tags depName=Microck/openvector
+version: v0.1.8
+
+image:
+  registry: ghcr.io
+
+builds:
+  - name: main
+    platforms:
+      - linux/amd64

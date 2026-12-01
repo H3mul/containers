@@ -1,0 +1,30 @@
+# Plain HTTP behind the cluster ingress, which terminates TLS. Adapted from web/Caddyfile upstream.
+{
+	admin off
+	auto_https off
+}
+
+:8080 {
+	root * /srv
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+	# Only the editor needs cross-origin isolation, for shared Wasm memory.
+	header /editor/* {
+		Cross-Origin-Opener-Policy same-origin
+		Cross-Origin-Embedder-Policy require-corp
+	}
+	@mutable not path /editor/engine/*
+	header @mutable Cache-Control "no-cache"
+	header /editor/engine/* Cache-Control "public, max-age=31536000, immutable"
+	encode zstd gzip
+	file_server {
+		precompressed gzip
+	}
+	handle_errors 404 {
+		rewrite * /404.html
+		file_server
+	}
+	respond /healthz 200
+}
