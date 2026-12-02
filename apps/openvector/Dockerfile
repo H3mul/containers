@@ -1,10 +1,10 @@
-# syntax=docker/dockerfile:1
+# syntax=docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
 #
 # OpenVector web editor (GPUI compiled to wasm, runs entirely in the browser).
 # Stage 1 builds the static site (Rust nightly + WASI SDK + wasm-bindgen); stage 2 is just Caddy serving it.
 # Toolchain pins come from web/README.md and web/build-browser.py upstream; bump them together with VERSION.
 
-FROM node:22-bookworm AS builder
+FROM node:22-bookworm@sha256:7c400d78797d8cbe3f6bb21d2227b86af4cd24b0014cc9f62ff989cc16de988e AS builder
 
 ARG VERSION
 ARG WASI_SDK_VERSION=25
@@ -26,7 +26,7 @@ WORKDIR /src/web
 RUN npm ci
 RUN WASI_SDK_PATH=/opt/wasi-sdk npm run build -- --out /out
 
-FROM caddy:2-alpine
+FROM caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
 
 COPY Caddyfile /etc/caddy/Caddyfile
 COPY --from=builder /out /srv
