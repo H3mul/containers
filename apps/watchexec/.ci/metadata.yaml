@@ -1,0 +1,12 @@
+app: watchexec
+
+# renovate: datasource=github-releases depName=watchexec/watchexec
+version: v2.10.0
+
+image:
+  registry: ghcr.io
+
+builds:
+  - name: main
+    platforms:
+      - linux/amd64
