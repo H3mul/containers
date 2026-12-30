@@ -1,0 +1,12 @@
+app: calibre-web-nextgen
+
+# renovate: datasource=docker depName=ghcr.io/new-usemame/calibre-web-nextgen
+version: v4.1.118
+
+image:
+  registry: ghcr.io
+
+builds:
+  - name: main
+    platforms:
+      - linux/amd64
