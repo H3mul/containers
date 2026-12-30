@@ -61,6 +61,8 @@ jobs:
           build_upstream_version=$(jq --raw-output '.version' <<< "${metadata}")
           echo "build_upstream_version=${build_upstream_version}" >> $GITHUB_OUTPUT
 
+          echo "build_base=$(jq --raw-output '.base // ""' <<< "${metadata}")" >> $GITHUB_OUTPUT
+
           # Determine registry and image name
           registry=$(jq --raw-output '.image.registry // "ghcr.io"' <<< "${metadata}")
           echo "registry=${registry}" >> $GITHUB_OUTPUT
@@ -127,6 +129,18 @@ jobs:
           username: ${{ steps.vars.outputs.repo_owner }}
           password: ${{ secrets.DOCKER_HUB_TOKEN }}
 
+      - name: Build base image from its own repository
+        id: base
+        if: ${{ steps.vars.outputs.build_base != '' }}
+        uses: docker/build-push-action@d08e5c354a6adb9ed34480a06d141179aa583294 # v7
+        with:
+          context: ${{ steps.vars.outputs.build_base }}
+          build-args: |-
+            ${{ steps.vars.outputs.build_args }}
+          platforms: ${{ steps.vars.outputs.build_platforms }}
+          provenance: false
+          outputs: type=oci,dest=${{ runner.temp }}/base,tar=false
+
       - name: Build all platforms
         id: release
         uses: docker/build-push-action@d08e5c354a6adb9ed34480a06d141179aa583294 # v7
@@ -139,6 +153,8 @@ jobs:
             ${{ steps.vars.outputs.build_label_type }}.version="${{ steps.vars.outputs.build_upstream_version }}"
             ${{ steps.vars.outputs.build_label_type }}.revision="${{ github.sha }}"
           context: ${{ steps.vars.outputs.build_context }}
+          build-contexts: |-
+            ${{ steps.base.outputs.digest && format('base=oci-layout://{0}/base@{1}', runner.temp, steps.base.outputs.digest) }}
           platforms: ${{ steps.vars.outputs.build_platforms }}
           file: ${{ steps.vars.outputs.build_dockerfile }}
           push: ${{ inputs.pushImages == 'true' }}
