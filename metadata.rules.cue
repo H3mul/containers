@@ -1,6 +1,7 @@
 #Spec: {
     app:  #NonEmptyString
     version: #NonEmptyString
+    base?: #NonEmptyString // git URL of an image to build first; the Dockerfile uses it as `FROM base`
     builds: [...#Build]
     image?: #Image
 }

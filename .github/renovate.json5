@@ -23,11 +23,6 @@
         'mcr.microsoft.com/dotnet/runtime',
     ],
     packageRules: [
-        {
-            // Releases several times a day
-            matchPackageNames: ['ghcr.io/new-usemame/calibre-web-nextgen'],
-            schedule: ['* * * * 1'],
-        },
     ],
     customManagers: [
         {

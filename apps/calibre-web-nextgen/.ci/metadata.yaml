@@ -1,7 +1,9 @@
 app: calibre-web-nextgen
 
-# renovate: datasource=docker depName=ghcr.io/new-usemame/calibre-web-nextgen
-version: v4.1.118
+# The NextGen release that the fork's main contains. Set by hand after merging a newer one into the fork.
+version: v4.1.122
+
+base: https://github.com/H3mul/Calibre-Web-NextGen.git#main
 
 image:
   registry: ghcr.io
