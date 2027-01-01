@@ -4,7 +4,7 @@
 # Stage 1 builds the static site (Rust nightly + WASI SDK + wasm-bindgen); stage 2 is just Caddy serving it.
 # Toolchain pins come from web/README.md and web/build-browser.py upstream; bump them together with VERSION.
 
-FROM node:22-bookworm@sha256:452a97b71465cc1dfb61eddf8e5f3b6f156bab7de21f37d25d8a61eaccc24844 AS builder
+FROM node:22-bookworm@sha256:9e8b1147e80ab337b0f2f41bfac690fea276ca07260da6131096cee403152d63 AS builder
 
 ARG VERSION
 ARG WASI_SDK_VERSION=25
